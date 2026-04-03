@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue
+}
+
+\title{Malaria Epidemiology, Modeling Approaches, and Project Model Rationale}
+\author{Learning Malaria Modeling}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Malaria epidemiology and natural history}
+
+Malaria is a parasitic disease caused by \textit{Plasmodium} species and transmitted by the bite of infected \textit{Anopheles} mosquitoes. \textit{Plasmodium falciparum} is the deadliest species and drives much of the global clinical burden \citep{hay2010globalburden}. Infection begins when mosquitoes inoculate sporozoites into humans; parasites first replicate in the liver, then release merozoites that invade red blood cells, causing clinical illness, and a subset of parasites differentiate into gametocytes that enable transmission back to mosquitoes \citep{hay2010globalburden,meibalan2016biologytransmission}. This liver-stage phase is asymptomatic, whereas the blood-stage drives fever and other clinical symptoms, defining the latent versus active disease stages relevant for modeling \citep{hay2010globalburden}.
+
+Global burden estimates highlight the concentration of clinical cases in regions of stable transmission. A cartographic synthesis estimated 451 million clinical \textit{P. falciparum} cases in 2007, with most morbidity occurring where transmission is stable and with substantial burden concentrated in India, Nigeria, the Democratic Republic of the Congo, and Myanmar \citep{hay2010globalburden}. Global distribution and endemicity mapping studies further show that malaria risk is highly heterogeneous across space, motivating models that represent regional differences in transmission intensity \citep{snow2005globaldistribution,dalrymple2015malariamapping}.
+
+Key epidemiological parameters for malaria modeling include the basic reproduction number ($R_0$), incubation period, and case fatality. Reviews of malaria models emphasize that $R_0$ is derived from coupled human--mosquito transmission processes and depends on biting, vector survival, and latency in both hosts \citep{mandal2011mathematicalreview}. Incubation periods vary by species and exposure; a systematic re-analysis in \textit{P. vivax} demonstrates that sporozoite dose influences incubation timing, underscoring heterogeneity in latent dynamics \citep{lover2014incubation}. Case fatality for severe \textit{P. falciparum} malaria varies with age and transmission intensity, highlighting the need to model severity and clinical risk separately from infection incidence \citep{reyburn2005casefatality}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rectangle, rounded corners, align=center, minimum height=1cm, minimum width=1.6cm},
+  node distance=2.2cm,
+  >=Stealth,
+  thick
+]
+  \node[box] (Sh) {$S_h$};
+  \node[box, right=of Sh] (Eh) {$E_h$\\(liver)};
+  \node[box, right=of Eh] (Ih) {$I_h$\\(blood)};
+  \node[box, right=of Ih] (Rh) {$R_h$};
+
+  \node[box, below=1.6cm of Eh] (Sm) {$S_m$};
+  \node[box, right=of Sm] (Em) {$E_m$};
+  \node[box, right=of Em] (Im) {$I_m$};
+
+  \draw[->] (Sh) -- (Eh);
+  \draw[->] (Eh) -- (Ih);
+  \draw[->] (Ih) -- (Rh);
+  \draw[->] (Sm) -- (Em);
+  \draw[->] (Em) -- (Im);
+
+  \draw[->, dashed] (Im) to[bend left=15] node[above] {infectious bite} (Sh);
+  \draw[->, dashed] (Ih) to[bend left=15] node[right] {gametocytes} (Sm);
+\end{tikzpicture}
+\caption{Simplified malaria transmission cycle with human and mosquito compartments.}
+\label{fig:malaria-flow}
+\end{figure}
+
+\section{Mathematical modeling approaches for malaria}
+
+Malaria modeling spans deterministic compartmental models, stochastic models, and agent-based simulations. Deterministic ODE frameworks rooted in Ross--Macdonald-type structures remain the most common, capturing human and mosquito compartments, latent stages, and $R_0$-based transmission thresholds \citep{mandal2011mathematicalreview}. Stochastic formulations are used to represent transmission variability in low-incidence or near-elimination settings, while agent-based models incorporate heterogeneous biting, immunity, and spatial structure that are difficult to capture with aggregated compartments \citep{mandal2011mathematicalreview}. Large-scale cartographic models combine surveillance data with geostatistical mapping to estimate incidence and risk surfaces, linking epidemiological data to spatially explicit transmission estimates \citep{hay2010globalburden,dalrymple2015malariamapping}.
+
+\section{The model used in this project}
+
+This project uses a deterministic ODE model with explicit human and mosquito compartments aligned with the biology in Figure~\ref{fig:malaria-flow}. Humans progress from susceptible to exposed (liver-stage latency), then infectious (blood-stage disease and gametocyte production), and finally to recovered with partial immunity. Mosquitoes progress from susceptible to exposed (extrinsic incubation) to infectious. This structure captures the key biological stages that drive transmission and aligns with modeling practice summarized in the malaria modeling literature \citep{mandal2011mathematicalreview}. The human-to-mosquito transmission step is grounded in the biology of gametocyte development and infectiousness \citep{meibalan2016biologytransmission}, and transmission intensity is expected to vary with population-level determinants such as human infectiousness and vector factors \citep{bousema2017determinants}.
+
+The full ODE system and parameter table are documented in the Step 2 notebook (see \url{malaria_toy_model/notebooks/}). This literature review focuses on biological rationale and epidemiological context rather than equations.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,11 @@
+---
+description: Prevents fabricated citations, file contents, or API signatures.
+alwaysApply: true
+---
+
+# Avoid Hallucinations
+
+- Never fabricate citations, sources, file contents, API signatures, or command output.
+- Read a file before quoting or summarizing its contents.
+- Use `WebSearch`/`WebFetch` for external references and cite the real URL.
+- If something cannot be verified, say so explicitly and stop guessing.

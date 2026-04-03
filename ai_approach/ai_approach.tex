@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue
+}
+
+\title{AI Approach for Learning Malaria Modeling}
+\author{Learning Malaria Modeling}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+This document summarizes how AI tools were used to build the malaria learning repository. The workflow used Agent mode with skills and context files. Plan mode was not used in this project. Supporting tools included WebSearch and WebFetch for reference discovery, plus file editing utilities for LaTeX, Markdown, and notebooks.
+
+\section{Planning}
+The project followed a stepwise plan sequence (setup, literature review, toy model, documentation, AI approach). The initial prompt that kicked off the work is recorded below verbatim:
+
+\begin{quote}\ttfamily
+Step 0: Project setup
+
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.
+
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{quote}
+
+\section{Agents Used}
+All work was performed in Agent mode. Plan mode was not invoked. The work relied on direct code edits, file reads, and targeted tool usage rather than plan-only discussions.
+
+\section{Skills Created}
+Two skills were created and used:
+\begin{itemize}
+  \item \texttt{add-references}: uses WebSearch and WebFetch to find DOIs and append complete BibTeX entries.
+  \item \texttt{compile-tex-after-save}: compiles LaTeX to PDF via \texttt{latexmk}.
+\end{itemize}
+
+These skills were created as part of the initial setup prompt:
+
+\begin{quote}\ttfamily
+Step 0: Project setup
+
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.
+
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{quote}
+
+\section{Prompts by Component}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{p{0.23\textwidth}p{0.72\textwidth}}
+\textbf{Component} & \textbf{Verbatim prompt} \\
+\hline
+Literature review &
+\begin{minipage}[t]{\linewidth}\ttfamily
+Step 1: Literature review\newline
+\newline
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.\newline
+\newline
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{minipage} \\
+\hline
+Toy model &
+\begin{minipage}[t]{\linewidth}\ttfamily
+Step 2: Toy model\newline
+\newline
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.\newline
+\newline
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{minipage} \\
+\hline
+Code and debugging &
+\begin{minipage}[t]{\linewidth}\ttfamily
+attempted relative import with no known parent package
+\end{minipage} \\
+\hline
+Documentation &
+\begin{minipage}[t]{\linewidth}\ttfamily
+Step 3: Documentation\newline
+\newline
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.\newline
+\newline
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{minipage} \\
+\hline
+AI approach documentation &
+\begin{minipage}[t]{\linewidth}\ttfamily
+Step 4: AI approach documentation\newline
+\newline
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.\newline
+\newline
+To-do's from the plan have already been created. Do not create them again. Mark them as in\_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+\end{minipage} \\
+\hline
+\end{longtable}
+
+\section{Style Instructions and Conventions}
+Key conventions used throughout the project:
+\begin{itemize}
+  \item LaTeX documents use 11pt article class, 1-inch margins, and MidnightBlue hyperlinks.
+  \item Literature review uses \texttt{natbib} with \texttt{plainnat} style and a TikZ flow diagram.
+  \item Notebooks contain a title, full ODE system, R0 derivation notes, a parameter table, and reproducible analysis cells.
+  \item READMEs are concise summaries with links to deeper documents, and the model README is the technical reference.
+  \item Code favors explicit names, minimal abstractions, and fast-failing behavior.
+\end{itemize}
+
+\section{Observations}
+\begin{itemize}
+  \item WebSearch results for specific DOIs were inconsistent, so Crossref via WebFetch was the most reliable path.
+  \item LaTeX compilation issues were resolved by normalizing backslashes and using \texttt{\textbackslash url\{\}} for long paths.
+  \item Notebook imports required a fallback for relative imports in \texttt{model.py} to support notebook execution.
+  \item Large PyPI JSON responses were truncated, so version strings were extracted from partial reads instead.
+  \item Todo updates required careful handling of content fields to avoid creating duplicate tasks.
+\end{itemize}
+
+\end{document}
