@@ -1,4 +1,4 @@
-Note: This repo is the first test run of the public AI plan templates living in [ai-plans-for-learning-infectious-disease-modeling-repo](https://github.com/sjijon/ai-plans-for-learning-infectious-disease-modeling-repo). The executed plans were inspired by a precursor project I build to learn about the approaches used to model tuberculosis [https://github.com/sjijon/learning-tb-modeling](https://github.com/sjijon/learning-tb-modeling). No further development of this project (content, model, literature review) is planned, for now.
+Note: This repo is the first test run of the public AI plan templates living in [ai-plans-for-learning-infectious-disease-modeling-repo](https://github.com/sjijon/ai-plans-for-learning-infectious-disease-modeling-repo). The executed plans were inspired by a precursor project I build to learn about the approaches used to model tuberculosis [learning-tb-modeling](https://github.com/sjijon/learning-tb-modeling). No further development of this project (content, model, literature review) is planned, for now.
 
 # Learning Malaria Modeling
 
